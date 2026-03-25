@@ -1,0 +1,1066 @@
+/* IMPORTAÇÃO DE FONTE MODERNA */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* VARIÁVEIS DE CORES */
+:root {
+    --bg-dark: #080a0a;
+    --card-bg: #0b1616;
+    --sidebar-bg: #091010;
+    --primary: #26d0b3;
+    --text-main: #e0e6e6;
+    --text-gray: #8a9999;
+    --border: #1a2a2a;
+    --danger: #ff4d4d;
+}
+
+/* RESET E ESTILOS GERAIS */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+}
+/* Isso deve estar no seu dashboard.css */
+body.light-mode {
+    --bg-dark: #f8fafc;      /* Fundo claro */
+    --sidebar-bg: #ffffff;   /* Sidebar branca */
+    --card-bg: #ffffff;      /* Cards brancos */
+    --text-white: #1e293b;   /* Texto escuro */
+    --text-gray: #64748b;    /* Cinza suave para legendas */
+}
+
+/* Adicione isso para a transição não ser seca/bruta */
+body {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: var(--sidebar-bg);
+    padding: 30px 20px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 40px;
+}
+
+nav a {
+    display: block;
+    padding: 12px;
+    color: var(--text-gray);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+nav a.active {
+    background: rgba(38, 208, 179, 0.1);
+    color: var(--primary);
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-sair {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.btn-sair:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* CONTEÚDO PRINCIPAL (AJUSTADO PARA NÃO FICAR ESPALHADO) */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    max-width: 1100px; /* Evita o "vazio" no meio da tela */
+    margin: 0 auto;    /* Centraliza o dashboard */
+    width: 100%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+#boas-vindas { margin: 0; font-size: 24px; }
+#data-atual { color: var(--text-gray); margin-top: 5px; }
+
+.btn-add {
+    background: var(--primary);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(38, 208, 179, 0.3);
+}
+
+/* Container dos cards - Força ficar em linha */
+.stats-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: nowrap; /* Impede de pular linha e ficar "gordo" */
+    overflow-x: auto;  /* Se a tela for pequena, ele cria scroll lateral em vez de quebrar */
+}
+
+/* O Card - Estilo "Magro" */
+.stat-card {
+    flex: 1;
+    min-width: 160px;
+    background: #111b1b;
+    padding: 25px 20px; /* Padding bem reduzido */
+    border-radius: 8px;
+    border: 1px solid #1e2a2a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* ... mantenha o que já estava lá ... */
+    transition: all 0.3s ease; /* Esta linha permite a animação suave */
+    cursor: pointer;           /* Faz o mouse virar a "mãozinha" */
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+}
+
+.stat-card .number {
+    font-size: 20px; /* Número grande, mas sem esticar o card */
+    font-weight: 700;
+    color: #26d0b3;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Cor especial para o Alerta */
+.stat-card .number.alert {
+    color: #e74c3c;
+}
+
+.stat-card h3 {
+    font-size: 11px; /* Título pequeno e elegante */
+    color: #888;
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px); /* Faz o card subir um pouco */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Cria uma sombra no fundo */
+}
+/* As bordas coloridas laterais das fotos antigas */
+.stat-card.financeiro:nth-child(3) { border-left: 3px solid #26d0b3; }
+.stat-card.financeiro:nth-child(4) { border-left: 3px solid #3498db; }
+.stat-card.financeiro:nth-child(5) { border-left: 3px solid #f1c40f; }
+.stat-card.lucro { border-left: 3px solid #f39c12; }
+
+
+/* TABELA E BUSCA */
+.recent-activity {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+#input-busca {
+    background: #152222;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 250px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#input-busca:focus { border-color: var(--primary); }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 15px; color: var(--text-gray); border-bottom: 2px solid var(--border); font-size: 13px; text-transform: uppercase; }
+td { padding: 15px; border-bottom: 1px solid var(--border); }
+
+/* BOTÕES DE AÇÃO NA TABELA */
+.btn-edit, .btn-delete {
+    background: #1a2a2a;
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: 0.2s;
+}
+
+.btn-edit:hover { border-color: var(--primary); color: var(--primary); }
+.btn-delete:hover { border-color: var(--danger); color: var(--danger); }
+
+/* MODAL E BOTÕES DO FORMULÁRIO */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--border);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; color: var(--text-gray); font-size: 15px; }
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background: #080a0a;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-salvar {
+    background-color: var(--primary);
+    color: #080a0a;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-cancelar {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-gray);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-cancelar:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ============================================================
+   ESTILOS DOS ELEMENTOS GERADOS PELO JAVASCRIPT
+   ============================================================ */
+
+/* Tags de Categoria (RF03) */
+.tag-categoria {
+    background: rgba(38, 208, 179, 0.1); /* Verde transparente */
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+/* Botões de Movimentação (RF04 - Entrada e Saída) */
+.btn-mov {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #1a2a2a;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    padding: 0; /* Centraliza o sinal de + ou - */
+    line-height: 1;
+}
+
+/* Hover do botão de Entrada (+) */
+.btn-mov.in:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #080a0a;
+    transform: scale(1.1);
+}
+
+/* Hover do botão de Saída (-) */
+.btn-mov.out:hover {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Destaque para o texto da Quantidade */
+td strong {
+    color: var(--text-main);
+}
+
+/* Alerta visual para estoque baixo (menos de 5 unidades) */
+.estoque-baixo {
+    color: var(--danger) !important;
+    font-weight: 700;
+}
+
+/* Estilo para o Código de Barras (Menor e discreto) */
+td small {
+    font-family: 'Courier New', Courier, monospace; /* Cara de código */
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+}
+
+/* Adicione isso ao seu CSS para um efeito suave nos números */
+.number {
+    transition: all 0.5s ease-out;
+}
+
+/* Cor vermelha apenas para o TEXTO do produto já vencido */
+.vencido {
+    color: #ff4d4d !important; /* Um vermelho vibrante para modo escuro */
+    font-weight: bold;
+    background-color: transparent !important; /* Garante que o fundo fique transparente */
+}
+.vencendo-logo {
+    color: #ffcc00 !important; /* Amarelo/Laranja */
+    font-weight: 600;
+}
+
+/* Cor amarela apenas para o TEXTO do produto próximo do vencimento (7 dias) */
+.alerta-validade {
+    color: #ffc107 !important; /* Um amarelo/dourado para modo escuro */
+    font-weight: bold;
+    background-color: transparent !important; /* Garante que o fundo fique transparente */
+}
+
+
+@media print {
+    /* 1. LIMPEZA: Esconde menus, botões, modais e o "Sair" */
+    .sidebar, 
+    .customizer-box, 
+    .search-box, 
+    .btn-add, 
+    .btn-exportar, 
+    header, 
+    .modal,
+    #btn-sair,
+    .btn-sair,
+    button {
+        display: none !important;
+    }
+
+    /* 2. TABELA: Remove a última coluna (Ações ✏️/🗑️) para não ficar buraco */
+    table th:last-child, 
+    table td:last-child {
+        display: none !important;
+    }
+
+    /* 3. VISUAL: Fundo branco e texto preto (O básico que funciona no papel) */
+    html, body {
+        background: white !important;
+        color: black !important;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    /* 4. CONTEÚDO: Faz a tabela e os cards ocuparem a folha toda */
+    main, .main-content, .secao-conteudo {
+        margin: 0 !important;
+        padding: 20px !important;
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .card, .recent-activity {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        color: black !important;
+    }
+
+    th, td {
+        border-bottom: 1px solid #eee !important;
+        padding: 12px !important;
+        text-align: left !important;
+    }
+
+    /* 5. CORES DE VALIDADE: Mantém o alerta no papel branco */
+    .vencido { color: #d32f2f !important; font-weight: bold; }
+    .alerta-validade { color: #f9a825 !important; font-weight: bold; }
+}
+
+/* --- Ajustes do Modal e Formulário --- */
+.input-scanner-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.input-scanner-group input {
+    flex: 1;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.select-custom {
+    width: 100%;
+    padding: 12px;
+    background: #080a0a;
+    border: 1px solid #1a2a2a;
+    color: white;
+    border-radius: 8px;
+}
+
+/* --- Estilização do Seletor de Cargo (Login) --- */
+.select-login {
+    width: 100%;
+    padding: 12px 14px;
+    background: #132525; /* Fundo escuro combinando com o sistema */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    cursor: pointer;
+    appearance: none; /* Remove a seta padrão do Windows */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2326d0b3' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    transition: all 0.2s ease;
+}
+
+.select-login:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(38, 208, 179, 0.1);
+}
+
+/* --- Painel de Personalização (Sidebar do Dashboard) --- */
+.customizer-box {
+    margin-top: auto; /* Joga o painel para o fim da sidebar */
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.customizer-box p {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* Bolinhas de cores */
+.theme-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-dot:hover { transform: scale(1.2); }
+.color-dot.green { background: #26d0b3; }
+.color-dot.blue  { background: #3498db; }
+.color-dot.red   { background: #e74c3c; }
+
+/* Botão da Câmera Ajustado (Menor) */
+.btn-scanner-modal {
+    background-color: var(--primary) !important;
+    color: #080a0a !important;
+    border: none;
+    border-radius: 8px;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+}
+
+/* Esconde elementos para funcionários via JS ou Classe */
+.btn-scanner-modal:hover {
+    background-color: #1ebca3 !important;
+    transform: scale(1.05);
+}
+
+/* Botão Alternar Tema */
+.btn-tema {
+    width: 100%;
+    padding: 10px;
+    background: #ffffff10;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-tema:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Container do Scanner RF07 --- */
+/* Container do Scanner dentro do Form */
+#scanner-container {
+    display: none; /* Inicia escondido */
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    margin: 15px auto;
+    position: relative;
+    border: 2px solid #26d0b3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+}
+
+
+#interactive.viewport {
+    width: 320px;
+    height: 320px;
+    border: 3px solid var(--primary);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.btn-stop-scanner {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- Link PDF Estilizado --- */
+.link-pdf {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* Estilo para itens desativados para funcionários */
+.restrito-func {
+    filter: grayscale(1);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Badge de Cargo (RF08) */
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 5px;
+    display: inline-block;
+}
+.badge-admin { background: var(--primary); color: #080a0a; }
+.badge-func { background: #1a2a2a; color: #26d0b3; border: 1px solid #26d0b3; }
+
+.stat-card.financeiro {
+    border-left: 5px solid #f1c40f; /* Um dourado para representar dinheiro */
+}
+
+.filter-box {
+    display: flex;
+    gap: 15px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+#filtro-periodo {
+    padding: 10px;
+    background: var(--bg-dark);
+    color: var(--text-white);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    flex-grow: 1;
+}
+
+.stats-grid {
+    display: grid;
+    /* Isso faz com que caibam até 4 cards se a tela for grande */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+#menu-lateral a {
+    cursor: pointer;
+}
+
+
+/* Fundo escuro e semi-transparente que cobre a tela toda */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo bem escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999; /* Garante que fique acima de tudo */
+    backdrop-filter: blur(3px); /* Efeito de desfoque no fundo (opcional, moderno) */
+}
+
+.modal-content-custom {
+    background-color: var(--bg-dark); /* Fundo escuro igual ao seu sistema */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borda sutil */
+    border-radius: 15px; /* Bordas arredondadas modernas */
+    width: 90%;
+    max-width: 400px; /* Tamanho controlado */
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra suave */
+    animation: modalFadeIn 0.3s ease-out; /* Animação de entrada */
+}
+
+/* Animação simples de entrada */
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cabeçalho do Modal */
+.modal-header-custom {
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 10px;
+}
+
+.modal-header-custom h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 700;
+}
+
+.modal-body-custom p {
+    margin: 0;
+    color: #cbd5e1; /* Cor de texto suave */
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Rodapé do Modal (Botões) */
+.modal-footer-custom {
+    display: flex;
+    justify-content: flex-end; /* Botões à direita */
+    gap: 12px; /* Espaço entre botões */
+}
+
+/* Estilo para os botões dentro do modal (herda seus estilos globais e ajusta) */
+.modal-footer-custom button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+/* Reutilizando seus botões existentes e garantindo o visual */
+.modal-footer-custom .btn-salvar {
+    background-color: var(--primary);
+    color: var(--bg-dark);
+}
+
+.modal-footer-custom .btn-cancelar {
+    background-color: transparent;
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer-custom .btn-cancelar:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+.modal-footer-custom .btn-salvar:hover {
+    background-color: var(--primary-dark, #20ac94); /* Cor mais escura no hover se tiver */
+    transform: translateY(-1px);
+}
+
+.upgrade-icon { font-size: 50px; margin-bottom: 20px; }
+
+.upgrade-title {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+.upgrade-text {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Lista de Benefícios */
+.upgrade-features-list {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+    border: 1px solid #222;
+    color: #eee;
+}
+
+/* Botões */
+.upgrade-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-upgrade-confirm {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-upgrade-confirm:hover { transform: scale(1.02); }
+
+.btn-upgrade-cancel {
+    background: transparent;
+    color: #777;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 5px;
+}
+
+.btn-upgrade-cancel:hover { color: #aaa; }
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.layout-misto {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.coluna-principal { flex: 3; } /* Tabela de estoque */
+.coluna-lateral { 
+    flex: 1; 
+    background: var(--card-bg); 
+    padding: 20px; 
+    border-radius: 16px; 
+    border: 1px solid var(--border);
+}
+
+/* Container dos botões e select */
+.acoes-relatorio {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Estilo Base para Botões e Select (Altura Unificada) */
+.btn-acao, .select-login {
+    height: 40px; /* Altura padrão para não ficar "gordo" */
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+/* Botões de Ação */
+.btn-acao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-backup {
+    background: #34495e;
+    color: white;
+}
+
+.btn-pdf {
+    background: #26d0b3;
+    color: #000;
+}
+
+.btn-acao:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* Ajuste do Select */
+.select-login {
+    background: #1a1a1a;
+    color: white;
+    padding: 0 10px;
+    border: 1px solid #333;
+    cursor: pointer;
+}
+
+/* Texto de aviso */
+.aviso-busca {
+    color: #888;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* Faz o vídeo da câmera preencher o container do scanner */
+#interactive video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que não sobre espaço vazio */
+}
+
+#interactive canvas {
+    display: none; /* Esconde o desenho de debug que pode tapar o vídeo */
+}
+
+/* Esconde a camada de desenho do Quagga que às vezes cria linhas verdes chatas */
+canvas.drawingBuffer {
+    display: none;
+}
+/* Força os cards a ficarem na horizontal */
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 220px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* O efeito ao passar o mouse */
+.card:hover {
+    transform: translateY(-5px); /* Sobe o card levemente */
+    border-color: var(--primary); /* A borda assume a cor principal */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 
+                0 0 15px rgba(38, 208, 179, 0.1); /* Sombra e brilho sutil */
+}
+
+/* Efeito no ícone dentro do card ao passar o mouse */
+.card:hover .icon {
+    transform: scale(1.2) rotate(5deg); /* Aumenta e inclina o emoji */
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+/* Brilho extra no número quando focado */
+.card:hover h3 {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(38, 208, 179, 0.5);
+}
+
+.card-info span { font-size: 12px; color: var(--text-gray); text-transform: uppercase; }
+.card-info h3 { font-size: 24px; margin: 5px 0 0 0; color: var(--primary); }
+
+.card .icon { font-size: 24px; opacity: 0.8; }
+
+/* Lado a Lado: Tabela e Gráfico */
+.dashboard-main {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.dashboard-main .recent-activity {
+    flex: 2; /* Tabela maior */
+}
+
+.chart-container {
+    flex: 1.2; /* Gráfico ao lado */
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    min-height: 350px;
+}
+
+/* Ajuste para o Gráfico não sumir */
+.chart-content {
+    width: 100%;
+    height: 300px;
+}
+
+/* Responsividade: No celular, volta a empilhar */
+@media (max-width: 900px) {
+    .dashboard-main { flex-direction: column; }
+    .dashboard-cards { flex-direction: column; }
+}
+
+/* 1. Container para centralizar o input e o ícone */
+.search-box {
+    position: relative; /* Necessário para posicionar o ícone internamente */
+    width: 280px;      /* Largura ligeiramente maior para ficar elegante */
+}
+
+/* 2. O Input propriamente dito */
+#busca-estoque {
+    width: 100%;
+    height: 40px;                  /* Altura unificada com os botões */
+    padding: 10px 15px 10px 40px; /* Padding extra à esquerda para o ícone */
+    
+    /* Cores e Bordas combinando com o tema escuro */
+    background: #111b1b;           /* Fundo levemente mais claro que o card */
+    border: 1px solid #1a2a2a;      /* Borda sutil */
+    border-radius: 20px;          /* Cantos bem arredondados (estilo "pílula") */
+    
+    /* Texto */
+    color: #fff;                   /* Texto branco */
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;                 /* Remove o contorno padrão do navegador */
+    
+    /* Transição suave para o efeito de foco */
+    transition: all 0.3s ease;
+    box-sizing: border-box;       /* Garante que o padding não aumente o tamanho */
+}
+
+/* 3. Placeholder (texto de dica "Filtrar item...") */
+#busca-estoque::placeholder {
+    color: #64748b;               /* Cinza suave para não brigar com o texto real */
+    opacity: 0.8;
+}
+
+/* 4. O Ícone de Lupa como Fundo (Método fácil e limpo) */
+#busca-estoque {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center; /* Posiciona a lupa à esquerda */
+}
+
+/* 5. Efeito de Foco (Quando o usuário clica para digitar) */
+#busca-estoque:focus {
+    border-color: #26d0b3;         /* Borda fica verde principal */
+    background-color: #152222;     /* Fundo fica ligeiramente mais claro */
+    box-shadow: 0 0 0 3px rgba(38, 208, 179, 0.15); /* Brilho verde sutil */
+    color: #fff;
+}
+
+.somente-admin {
+    display: none;
+}

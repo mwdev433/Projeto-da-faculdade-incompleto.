@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EstoqueIQ</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="https://img.icons8.com/ios-filled/50/26d0b3/box.png" alt="Logo" width="30">
+                <span>Estoque<span>IQ</span></span>
+            </div>
+            
+            <nav id="menu-lateral">
+                <a href="#" onclick="navegar('resumo')" class="active">📊 Resumo</a>
+                <a href="#" onclick="navegar('produtos')">📦 Produtos</a>
+                <a href="#" onclick="navegar('relatorios')" class="somente-admin">📈 Relatórios</a>
+                <a href="#" onclick="gerarRelatorioPDF()">📄 Exportar PDF</a>
+            </nav>
+
+            <div id="pdv-lateral" class="cart-box" style="margin: 20px 10px; padding: 15px; background: rgba(38, 208, 179, 0.1); border-radius: 12px; border: 1px dashed #26d0b3;">
+                <p style="font-size: 0.8rem; font-weight: bold; color: #26d0b3; margin-bottom: 8px;">🛒 PDV / CARRINHO</p>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="font-size: 0.75rem;">Itens:</span>
+                    <span id="cart-count" style="font-weight: bold;">0</span>
+                </div>
+                <button onclick="finalizarPedido()" class="btn-salvar" style="width: 100%; padding: 10px; font-size: 0.8rem; border-radius: 8px; cursor: pointer;">Finalizar Pedido</button>
+            </div>
+
+            <div class="customizer-box somente-admin">
+                <p>Personalizar Cor</p>
+                <div class="theme-options">
+                    <button onclick="mudarCor('#26d0b3')" class="color-dot green"></button>
+                    <button onclick="mudarCor('#3498db')" class="color-dot blue"></button>
+                    <button onclick="mudarCor('#e74c3c')" class="color-dot red"></button>
+                </div>
+                <button onclick="toggleDarkMode()" class="btn-tema">🌓 Alternar Tema</button>
+            </div>
+
+            <button onclick="sair()" class="btn-sair">Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="user-info">
+                    <h1 id="boas-vindas">Carregando...</h1>
+                    <p id="data-atual"></p>
+                    <span id="badge-cargo" class="badge"></span>
+                </div>
+                <button onclick="abrirModal()" class="btn-add somente-admin">+ Novo Produto</button>
+            </header>
+
+            <div id="secao-resumo">
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total de Itens</h3>
+                        <p class="number" id="total-itens">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avisos</h3>
+                        <p class="number alert" id="total-avisos">0</p>
+                    </div>
+                    <div class="stat-card financeiro">
+                        <h3>💰 Fechamento (Dia)</h3>
+                        <p class="number" id="caixa-dia">R$ 0,00</p>
+                    </div>
+                    <div class="stat-card financeiro">
+                        <h3>📅 Fechamento (Semana)</h3>
+                        <p class="number" id="caixa-semana">R$ 0,00</p>
+                    </div>
+                    <div class="stat-card financeiro">
+                        <h3>🗓️ Fechamento (Mês)</h3>
+                        <p class="number" id="caixa-mes">R$ 0,00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Lucro Bruto Est.</h3>
+                        <p class="number" id="lucro-total">R$ 0,00</p>
+                    </div>
+                </section>
+
+                <section class="recent-activity">
+                    <div class="table-header">
+                        <h2>Gestão de Estoque & Vendas</h2>
+                        <div class="search-box">
+                            <input type="text" id="input-busca" placeholder="Pesquisar produto..." onkeyup="filtrarProdutos()">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Qtd</th>
+                                <th>Validade</th>
+                                <th>Preço Unit.</th>
+                                <th class="acoes-coluna">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-tabela"></tbody>
+                    </table>
+                </section>
+            </div>
+
+            <div id="secao-produtos" style="display: none;">
+                <div class="table-header">
+                    <h2>📦 Gestão de Estoque Profissional</h2>
+                </div>
+                <section class="dashboard-cards">
+                    <div class="card card-green">
+                        <div class="card-info"><span>Itens em Estoque</span><h3 id="prod-total">0</h3></div>
+                        <span class="icon">📦</span>
+                    </div>
+                    <div class="card card-orange">
+                        <div class="card-info"><span>Alertas de Estoque</span><h3 id="prod-alerta">0</h3></div>
+                        <span class="icon">⚠️</span>
+                    </div>
+                    <div class="card card-red">
+                       <div class="card-info"><span>Vencendo (7d)</span><h3 id="prod-vencendo">0</h3></div>
+                        <span class="icon">⏰</span>
+                    </div>
+                </section>
+
+                <div class="dashboard-main">
+                    <section class="recent-activity">
+                        <div class="table-header">
+                            <h3>🛠️ Inventário Detalhado</h3>
+                            <div class="search-box">
+                                <input type="text" id="busca-estoque" placeholder="Filtrar item..." onkeyup="filtrarProdutos()">
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Qtd</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpo-tabela-produtos"></tbody>
+                        </table>
+                    </section>
+
+                    <section class="chart-container">
+                        <h3>📈 Giro de Estoque</h3>
+                        <div class="chart-content">
+                            <canvas id="graficoProdutos"></canvas>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="secao-relatorios" style="display: none;">
+                <div class="table-header">
+                    <h2>📋 Relatórios e Atividades</h2>
+                    <div class="acoes-relatorio">
+                        <select id="filtro-periodo" class="select-login" onchange="atualizarRelatorioCaixa()">
+                            <option value="diario">Resumo Diário</option>
+                            <option value="semanal">Resumo Semanal</option>
+                            <option value="mensal">Resumo Mensal</option>
+                        </select>
+                        <button onclick="baixarBackup()" class="btn-acao btn-backup somente-admin">💾 Backup</button>
+                        <button onclick="gerarRelatorioPDF()" class="btn-acao btn-pdf">📄 PDF</button>
+                    </div>
+                </div>
+
+                <div class="stat-card financeiro" style="margin: 20px 0; max-width: 400px;">
+                    <h3>Faturamento Total (Saídas)</h3>
+                    <p class="number" id="relatorio-total-vendas">R$ 0,00</p>
+                </div>
+
+                <div class="recent-activity">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Item</th>
+                                <th>Ação</th>
+                                <th>Qtd</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-historico"></tbody>
+                    </table>
+                </div>
+            </div> 
+        </main>
+    </div>
+
+    <div id="scanner-container" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; flex-direction:column; align-items:center; justify-content:center;">
+        <div id="interactive" class="viewport" style="width:300px; height:300px; border: 4px solid #26d0b3; border-radius:15px; overflow:hidden;"></div>
+        <button onclick="pararScanner()" style="margin-top:20px; padding:12px 30px; background:#e74c3c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Fechar Câmera</button>
+    </div>
+
+    <div id="modal-produto" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-titulo">Novo Produto</h3>
+            <form id="form-produto">
+                <input type="hidden" id="prod-id">
+                <div class="form-group">
+                    <label>Código de Barras</label>
+                    <div class="input-scanner-group" style="display: flex; gap: 10px;">
+                        <input type="text" id="prod-barcode" placeholder="Escaneie ou digite..." required>
+                        <button type="button" onclick="iniciarScanner()" class="btn-scanner-modal">📷</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="prod-nome" placeholder="Ex: Mouse Gamer" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="prod-categoria" class="select-login" style="width: 100%;">
+                        <option value="Periféricos">Periféricos</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Acessórios">Acessórios</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-row" style="display: flex; gap: 15px; margin-top: 15px;">
+                    <div class="form-group">
+                        <label>Qtd</label>
+                        <input type="number" id="prod-qtd" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Custo (R$)</label>
+                        <input type="number" step="0.01" id="prod-custo">
+                    </div>
+                    <div class="form-group">
+                        <label>Venda (R$)</label>
+                        <input type="number" step="0.01" id="prod-preco" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Validade</label>
+                    <input type="date" id="prod-validade" style="width: 100%;">
+                </div>
+
+                <div class="modal-actions" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" onclick="fecharModal()" class="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-salvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   <div id="modal-upgrade" class="modal" style="display: none; background: rgba(0,0,0,0.8); align-items: center; justify-content: center;">
+        <div class="modal-content" style="text-align: center;">
+            <h2>🚀 Recurso Premium</h2>
+            <p>Exportação de PDF está disponível apenas nos planos Premium e Enterprise.</p>
+            <button onclick="fecharModalUpgrade()" class="btn-cancelar">Agora não</button>
+            <button onclick="window.location.href='index.html#planos'" class="btn-salvar">Ver Planos</button>
+        </div>
+    </div>
+
+    <div id="custom-confirm-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <h3>Estoque<span style="color:var(--primary)">IQ</span></h3>
+            </div>
+            <div class="modal-body-custom">
+                <p id="custom-confirm-message">Mensagem de confirmação padrão.</p>
+            </div>
+            <div class="modal-footer-custom">
+                <button id="custom-confirm-cancel" class="btn-cancelar">Cancelar</button>
+                <button id="custom-confirm-ok" class="btn-salvar">Confirmar Venda</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="custom-alert-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <h3>Estoque<span style="color:var(--primary)">IQ</span></h3>
+            </div>
+            <div class="modal-body-custom">
+                <p id="custom-alert-message">Mensagem de alerta padrão.</p>
+            </div>
+            <div class="modal-footer-custom">
+                <button id="custom-alert-ok" class="btn-salvar" style="width: 100%;">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,214 @@
+/* --- Variáveis de Design --- */
+:root {
+    --primary: #26d0b3;
+    --bg-dark: #0b1616;
+    --card-bg: #132525;
+    --text-white: #ffffff;
+    --text-gray: #a0aec0;
+    --input-bg: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Reset e Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    /* Efeito de iluminação nos cantos */
+    background-image: 
+    radial-gradient(at 0% 0%, rgba(38, 208, 179, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(38, 208, 179, 0.05) 0px, transparent 50%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    padding: 20px;
+}
+
+/* --- Card de Autenticação --- */
+.auth-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Elementos Internos --- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    color: var(--primary);
+    justify-content: center;
+}
+
+h2 { 
+    font-size: 1.7rem; 
+    margin-bottom: 10px; 
+    font-weight: 700; 
+    text-align: center;
+}
+
+p.subtitle { 
+    color: var(--text-gray); 
+    margin-bottom: 30px; 
+    font-size: 0.95rem; 
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* --- Formulário --- */
+.input-group { 
+    margin-bottom: 20px; 
+}
+
+label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    color: var(--text-gray);
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(38, 208, 179, 0.1);
+}
+
+/* --- Botão de Cadastro Largo (Full Width) --- */
+.btn-submit {
+    width: 100%; /* Faz o botão ocupar toda a largura do card */
+    padding: 16px;
+    background-color: #26d0b3;
+    color: #0b1616;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 20px;
+}
+
+.btn-submit:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 8px 15px rgba(38, 208, 179, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Ajuste para o link de voltar */
+.back-link {
+    display: block;
+    margin-top: 24px;
+    color: #a0aec0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+/* --- Rodapé do Card --- */
+.footer-links {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    text-align: center;
+}
+
+.footer-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.footer-links a:hover { 
+    text-decoration: underline; 
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.crie{
+    margin-bottom: 10px;
+}
+
+.recovery-link-container {
+    text-align: right; /* Alinha o link à direita, embaixo da senha */
+    margin-top: 8px;
+}
+
+.link-verde-pequeno {
+    color: #26d0b3; /* Cor verde menta do EstoqueIQ */
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.link-verde-pequeno:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+/* Estilização da Mensagem de Sucesso */
+.msg-sucesso {
+    background: rgba(38, 208, 179, 0.1); /* Verde bem clarinho e transparente */
+    border: 1px solid var(--primary);    /* Borda na cor principal */
+    color: var(--primary);               /* Texto em verde menta */
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.5;
+    box-shadow: 0 4px 15px rgba(38, 208, 179, 0.1); /* Brilho leve */
+    animation: fadeInDown 0.4s ease-out;
+}
+
+/* Animação para ela aparecer deslizando */
+@keyframes fadeInDown {
+    from { 
+        opacity: 0; 
+        transform: translateY(-10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}

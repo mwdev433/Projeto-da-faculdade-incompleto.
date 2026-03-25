@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - EstoqueIQ</title>
+    <link rel="stylesheet" href="cadastro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo">
+            <img src="https://img.icons8.com/ios-filled/50/26d0b3/box.png" alt="Logo" width="30">
+            <span>Estoque<span>IQ</span></span>
+        </div>
+        <div id="mensagem-sucesso" class="msg-sucesso" style="display: none;">
+        ✅ Cadastro realizado com sucesso!<br>Redirecionando...
+    </div>
+        <h2>Criar Conta</h2>
+        <p class="subtitle">Cadastre seu usuário para acessar o sistema.</p>
+        
+        <form id="registro-form">
+            <div class="input-group">
+                <label>Nome Completo</label>
+                <input type="text" id="reg-nome" placeholder="" required>
+            </div>
+            
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" id="reg-email" placeholder="" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="reg-senha" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-submit">Finalizar Cadastro</button>
+        </form>
+        
+        <div class="footer-links">
+            <p class="crie">Já tem uma conta?</p>
+            <a href="login.html">Voltar para o Login</a>
+        </div>
+    </div>
+
+    <script src="cadastro.js"></script>
+</body>
+</html>
